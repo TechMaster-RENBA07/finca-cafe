@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Finca Café - Prototipo Móvil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f3f6f4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-28 md:pb-10">
+
+  <!-- BARRA SUPERIOR -->
+  <header class="sticky top-0 z-30 bg-[#0f5132] text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-[#146c43] p-2 rounded-xl text-amber-300 shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base leading-tight tracking-tight">Finca Café</h1>
+          <p class="text-[11px] text-emerald-200 leading-none">Campaña de cosecha</p>
+        </div>
+      </div>
+
+      <!-- Navegación Desktop (Agregada pestaña Asistencia) -->
+      <nav class="hidden md:flex items-center gap-1 bg-[#0b3d26] p-1 rounded-xl">
+        <button onclick="cambiarTab('registro')" id="nav-desktop-registro" class="nav-btn-desktop bg-[#198754] text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Registro Diario</button>
+        <button onclick="cambiarTab('asistencia')" id="nav-desktop-asistencia" class="nav-btn-desktop text-emerald-100 hover:bg-[#146c43] px-4 py-2 rounded-lg text-sm font-medium transition">Asistencia</button>
+        <button onclick="cambiarTab('personal')" id="nav-desktop-personal" class="nav-btn-desktop text-emerald-100 hover:bg-[#146c43] px-4 py-2 rounded-lg text-sm font-medium transition">Personal</button>
+        <button onclick="cambiarTab('reportes')" id="nav-desktop-reportes" class="nav-btn-desktop text-emerald-100 hover:bg-[#146c43] px-4 py-2 rounded-lg text-sm font-medium transition">Reportes PDF</button>
+        <button onclick="cambiarTab('precios')" id="nav-desktop-precios" class="nav-btn-desktop text-emerald-100 hover:bg-[#146c43] px-4 py-2 rounded-lg text-sm font-medium transition">Precios</button>
+      </nav>
+
+      <button class="md:hidden text-xs bg-[#146c43] px-3 py-1.5 rounded-lg text-emerald-100 font-medium">Salir</button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- ===================== TAB 1: REGISTRO DIARIO ===================== -->
+    <section id="tab-registro" class="space-y-4">
+
+      <!-- Cabecera Fecha y Estado -->
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="bg-emerald-50 text-emerald-700 p-2.5 rounded-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Fecha de trabajo</span>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800 text-sm">14/12/2026</span>
+              <span class="text-xs text-slate-400">Hoy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full text-[11px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            CONTEO ABIERTO
+          </span>
+          <button onclick="alert('Día cerrado (simulación)')" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition active:scale-95">
+            🔒 Cerrar día
+          </button>
+        </div>
+      </div>
+
+      <!-- Resumen compacto -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase block">Total Latas</span>
+          <span id="total-latas" class="text-xl font-extrabold text-amber-700">26</span>
+        </div>
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase block">Pago Avance</span>
+          <span id="total-pago" class="text-xl font-extrabold text-emerald-700">S/ 232.00</span>
+        </div>
+        <!-- Tarjeta Asistencias: muestra resumen y lleva a la pestaña Asistencia -->
+        <button onclick="cambiarTab('asistencia')" class="bg-white hover:bg-blue-50/50 rounded-2xl p-3 shadow-sm border border-blue-200 text-center transition active:scale-95 group">
+          <span class="text-[10px] font-bold text-blue-600 uppercase block">Asistencias ✏️</span>
+          <span id="resumen-asistencia" class="text-xl font-extrabold text-blue-700">1/2</span>
+          <span class="text-[9px] text-slate-400 block group-hover:text-blue-700 font-semibold">Ir a marcar</span>
+        </button>
+      </div>
+
+      <!-- Aviso de faltas -->
+      <div id="aviso-faltas" class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900 flex items-center justify-between">
+        <span>ℹ️ Hoy no asistió: <b>LUCAS (Mensual)</b></span>
+        <button onclick="cambiarTab('asistencia')" class="underline font-bold text-amber-800">Cambiar</button>
+      </div>
+
+      <!-- Título de lista -->
+      <div class="flex items-center justify-between pt-1 px-1">
+        <h2 class="font-extrabold text-slate-800 flex items-center gap-1.5 text-sm">
+          <span class="text-amber-600">☕</span> Cosecha por Avance (Latas)
+        </h2>
+        <span class="text-[11px] text-slate-400">Ajusta con − / +</span>
+      </div>
+
+      <!-- LISTA VERTICAL DE TRABAJADORES -->
+      <div class="space-y-3" id="lista-avance">
+
+        <!-- FILA TRABAJADOR: AMNER -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-extrabold text-base text-slate-800">AMNER</h3>
+                <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Personalizado</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Tarifa: <b>S/ 8.00</b> / lata</p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+              <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200/80">
+                <button onclick="ajustarLatas('amner', -1)" class="w-9 h-9 rounded-lg bg-white text-slate-700 hover:bg-rose-50 hover:text-rose-600 font-extrabold text-lg shadow-sm active:scale-90 transition flex items-center justify-center">−</button>
+                <span id="latas-amner" class="w-11 text-center font-extrabold text-lg text-slate-800">14</span>
+                <button onclick="ajustarLatas('amner', 1)" class="w-9 h-9 rounded-lg bg-[#198754] text-white hover:bg-[#157347] font-extrabold text-lg shadow-sm active:scale-90 transition flex items-center justify-center">+</button>
+              </div>
+
+              <div class="text-right min-w-[84px]">
+                <span id="pago-amner" class="font-extrabold text-base text-emerald-700 block">S/ 112.00</span>
+                <span class="text-[10px] text-slate-400">14 latas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50/70 px-4 py-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 mr-1">Sumar rápido:</span>
+            <button onclick="sumarRapido('amner', 1)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+1</button>
+            <button onclick="sumarRapido('amner', 2)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+2</button>
+            <button onclick="sumarRapido('amner', 5)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+5</button>
+            <button onclick="sumarRapido('amner', 10)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+10</button>
+            
+            <div class="flex items-center gap-1 ml-auto">
+              <input id="otra-amner" type="number" placeholder="Otra" class="w-20 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <button onclick="sumarOtra('amner')" class="bg-[#198754] hover:bg-[#157347] text-white font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+</button>
+            </div>
+          </div>
+
+          <details class="group border-t border-slate-100">
+            <summary class="px-4 py-2 text-xs font-semibold text-slate-500 hover:text-slate-700 cursor-pointer flex items-center justify-between select-none">
+              <span>Ver entregas de hoy (2)</span>
+              <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <div class="px-4 pb-3 space-y-1.5 bg-slate-50/40">
+              <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-lg border border-slate-100">
+                <span class="text-slate-500">🕒 09:54 p. m.</span>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-slate-800">+12 latas</span>
+                  <button class="text-slate-400 hover:text-rose-600">🗑️</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-lg border border-slate-100">
+                <span class="text-slate-500">🕒 09:54 p. m.</span>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-slate-800">+2 latas</span>
+                  <button class="text-slate-400 hover:text-rose-600">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- FILA TRABAJADOR: CAMI -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-extrabold text-base text-slate-800">CAMI</h3>
+                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Global</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Tarifa: <b>S/ 10.00</b> / lata</p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+              <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200/80">
+                <button onclick="ajustarLatas('cami', -1)" class="w-9 h-9 rounded-lg bg-white text-slate-700 hover:bg-rose-50 hover:text-rose-600 font-extrabold text-lg shadow-sm active:scale-90 transition flex items-center justify-center">−</button>
+                <span id="latas-cami" class="w-11 text-center font-extrabold text-lg text-slate-800">12</span>
+                <button onclick="ajustarLatas('cami', 1)" class="w-9 h-9 rounded-lg bg-[#198754] text-white hover:bg-[#157347] font-extrabold text-lg shadow-sm active:scale-90 transition flex items-center justify-center">+</button>
+              </div>
+
+              <div class="text-right min-w-[84px]">
+                <span id="pago-cami" class="font-extrabold text-base text-emerald-700 block">S/ 120.00</span>
+                <span class="text-[10px] text-slate-400">12 latas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50/70 px-4 py-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 mr-1">Sumar rápido:</span>
+            <button onclick="sumarRapido('cami', 1)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+1</button>
+            <button onclick="sumarRapido('cami', 2)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+2</button>
+            <button onclick="sumarRapido('cami', 5)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+5</button>
+            <button onclick="sumarRapido('cami', 10)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+10</button>
+            
+            <div class="flex items-center gap-1 ml-auto">
+              <input id="otra-cami" type="number" placeholder="Otra" class="w-20 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <button onclick="sumarOtra('cami')" class="bg-[#198754] hover:bg-[#157347] text-white font-bold px-2.5 py-1 rounded-lg text-xs shadow-sm active:scale-95 transition">+</button>
+            </div>
+          </div>
+
+          <details class="group border-t border-slate-100">
+            <summary class="px-4 py-2 text-xs font-semibold text-slate-500 hover:text-slate-700 cursor-pointer flex items-center justify-between select-none">
+              <span>Ver entregas de hoy (2)</span>
+              <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+            </summary>
+            <div class="px-4 pb-3 space-y-1.5 bg-slate-50/40">
+              <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-lg border border-slate-100">
+                <span class="text-slate-500">🕒 09:53 p. m.</span>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-slate-800">+2 latas</span>
+                  <button class="text-slate-400 hover:text-rose-600">🗑️</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-lg border border-slate-100">
+                <span class="text-slate-500">🕒 09:53 p. m.</span>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-slate-800">+10 latas</span>
+                  <button class="text-slate-400 hover:text-rose-600">🗑️</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TAB NUEVA: ASISTENCIAS ===================== -->
+    <section id="tab-asistencia" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-800">Control de Asistencia</h2>
+          <p class="text-xs text-slate-500">Marca con ✓ a los trabajadores que vinieron hoy (Jornal / Mensual).</p>
+        </div>
+        <span class="text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">14/12/2026</span>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Lista de trabajadores Jornal/Mensual con botón check -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">ROBERTO</span>
+              <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">JORNAL</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">S/ 40.00 / día</p>
+          </div>
+          <button onclick="toggleAsistencia('roberto')" id="check-asist-roberto" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition active:scale-95 bg-emerald-600 text-white">
+            <span>✓</span> <span id="texto-asist-roberto">Asistió</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">LUCAS</span>
+              <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full">MENSUAL</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">S/ 1200.00 / mes</p>
+          </div>
+          <button onclick="toggleAsistencia('lucas')" id="check-asist-lucas" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition active:scale-95 bg-slate-100 text-slate-600">
+            <span>✓</span> <span id="texto-asist-lucas">Faltó</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs text-blue-900">
+        💡 Los trabajadores por <b>avance (latas)</b> no necesitan marcar asistencia aquí: aparecen directamente en el Registro Diario cuando se les suma producción.
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: PERSONAL ===================== -->
+    <section id="tab-personal" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-800">Personal de Finca</h2>
+          <p class="text-xs text-slate-500">Administra trabajadores por avance, jornal o mensual.</p>
+        </div>
+        <button onclick="abrirModalNuevo()" class="bg-[#198754] hover:bg-[#157347] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
+          + Nuevo
+        </button>
+      </div>
+
+      <div class="space-y-3" id="lista-trabajadores">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">AMNER</span>
+              <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">AVANCE</span>
+            </div>
+            <p class="text-xs text-emerald-700 font-semibold mt-1">S/ 8.00 / lata (personalizado)</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="abrirModalEditar('AMNER', 'AVANCE', 8, '')" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-700 transition">✏️</button>
+            <button onclick="eliminarDirecto('AMNER')" class="p-2.5 bg-rose-50 hover:bg-rose-100 rounded-xl text-rose-600 transition">🗑️</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">CAMI</span>
+              <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">AVANCE</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">S/ 10.00 / lata (global)</p>
+            <p class="text-[11px] text-slate-400">Tel: 954678123</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="abrirModalEditar('CAMI', 'AVANCE', '', '954678123')" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-700 transition">✏️</button>
+            <button onclick="eliminarDirecto('CAMI')" class="p-2.5 bg-rose-50 hover:bg-rose-100 rounded-xl text-rose-600 transition">🗑️</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">ROBERTO</span>
+              <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">JORNAL</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">S/ 40.00 / día (global)</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="abrirModalEditar('ROBERTO', 'JORNAL', '', '')" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-700 transition">✏️</button>
+            <button onclick="eliminarDirecto('ROBERTO')" class="p-2.5 bg-rose-50 hover:bg-rose-100 rounded-xl text-rose-600 transition">🗑️</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-800">LUCAS</span>
+              <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded-full">MENSUAL</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">S/ 1200.00 / mes (fijo)</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="abrirModalEditar('LUCAS', 'MENSUAL', 1200, '')" class="p-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-700 transition">✏️</button>
+            <button onclick="eliminarDirecto('LUCAS')" class="p-2.5 bg-rose-50 hover:bg-rose-100 rounded-xl text-rose-600 transition">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: REPORTES ===================== -->
+    <section id="tab-reportes" class="hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-800">Reportes y Pagos en PDF</h2>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Trabajador</label>
+          <select class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium">
+            <option>AMNER (AVANCE)</option>
+            <option>CAMI (AVANCE)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Desde</label>
+            <input type="date" value="2026-12-01" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Hasta</label>
+            <input type="date" value="2026-12-14" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <button class="w-full bg-[#198754] hover:bg-[#157347] text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">
+          Ver Reporte / Generar PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: PRECIOS ===================== -->
+    <section id="tab-precios" class="hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-800">Precios de Campaña</h2>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Precio global por lata de café (S/)</label>
+          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+            <span class="px-3.5 py-3 text-slate-500 font-bold bg-slate-100 border-r border-slate-200">S/</span>
+            <input type="number" value="10" class="w-full bg-transparent px-3.5 py-3 font-bold text-slate-800 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Precio global por jornal / día (S/)</label>
+          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+            <span class="px-3.5 py-3 text-slate-500 font-bold bg-slate-100 border-r border-slate-200">S/</span>
+            <input type="number" value="40" class="w-full bg-transparent px-3.5 py-3 font-bold text-slate-800 focus:outline-none" />
+          </div>
+        </div>
+        <button class="w-full bg-[#198754] hover:bg-[#157347] text-white font-bold py-3.5 rounded-xl shadow-sm transition active:scale-[0.98]">
+          Guardar precios globales
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR FIJA (TOTAL + CERRAR) -->
+  <div class="fixed bottom-16 md:bottom-0 left-0 right-0 z-30 pointer-events-none px-4 pb-2 md:pb-4">
+    <div class="max-w-3xl mx-auto bg-[#0f5132] text-white rounded-2xl p-3.5 shadow-xl flex items-center justify-between pointer-events-auto border border-emerald-900">
+      <div>
+        <span class="text-[10px] text-emerald-200 uppercase font-bold block">Total a pagar hoy (Avance + Jornal)</span>
+        <span id="total-pagar-bar" class="text-xl font-extrabold">S/ 272.00</span>
+      </div>
+      <button onclick="alert('Día cerrado y guardado (simulación)')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition active:scale-95">
+        Cerrar Día y Guardar
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL FLOTANTE (EDITAR TRABAJADOR) -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="modal-titulo" class="text-lg font-extrabold text-slate-800">Editar trabajador</h3>
+        <button onclick="cerrarModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 transition">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); cerrarModal();" class="space-y-4 pt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nombre completo *</label>
+            <input id="input-nombre" type="text" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Teléfono (opcional)</label>
+            <input id="input-telefono" type="tel" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Modalidad de pago *</label>
+            <select id="input-modalidad" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="AVANCE">Por avance (Latas de café)</option>
+              <option value="JORNAL">Por jornal (Día)</option>
+              <option value="MENSUAL">Mensual (Pago fijo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Precio personalizado (opcional)</label>
+            <input id="input-precio" type="number" step="0.01" placeholder="Vacío = global (S/ 10.00)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+          <input type="checkbox" checked class="w-4 h-4 accent-emerald-700 rounded" />
+          <span class="text-sm font-medium text-slate-700">Trabajador activo en campaña</span>
+        </label>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="cerrarModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#198754] hover:bg-[#157347] shadow-sm transition">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BARRA NAVEGACIÓN INFERIOR (MÓVIL - 5 pestañas ahora) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-lg safe-bottom z-40">
+    <div class="grid grid-cols-5 max-w-md mx-auto">
+      <button onclick="cambiarTab('registro')" id="nav-mob-registro" class="nav-btn-mob flex flex-col items-center py-2 text-emerald-700 font-bold">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span class="text-[9px]">Registro</span>
+      </button>
+      <button onclick="cambiarTab('asistencia')" id="nav-mob-asistencia" class="nav-btn-mob flex flex-col items-center py-2 text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="text-[9px]">Asistencia</span>
+      </button>
+      <button onclick="cambiarTab('personal')" id="nav-mob-personal" class="nav-btn-mob flex flex-col items-center py-2 text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="text-[9px]">Personal</span>
+      </button>
+      <button onclick="cambiarTab('reportes')" id="nav-mob-reportes" class="nav-btn-mob flex flex-col items-center py-2 text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="text-[9px]">Reportes</span>
+      </button>
+      <button onclick="cambiarTab('precios')" id="nav-mob-precios" class="nav-btn-mob flex flex-col items-center py-2 text-slate-400 font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="text-[9px]">Precios</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const datos = {
+      amner: { latas: 14, tarifa: 8 },
+      cami: { latas: 12, tarifa: 10 }
+    };
+
+    const asistenciaEstado = {
+      roberto: 'presente',
+      lucas: 'falto'
+    };
+
+    function actualizarUI() {
+      let totalLatas = 0;
+      let totalPagoAvance = 0;
+
+      for (const key in datos) {
+        const d = datos[key];
+        if (d.latas < 0) d.latas = 0;
+        const pago = d.latas * d.tarifa;
+        totalLatas += d.latas;
+        totalPagoAvance += pago;
+
+        document.getElementById(`latas-${key}`).textContent = d.latas;
+        document.getElementById(`pago-${key}`).textContent = `S/ ${pago.toFixed(2)}`;
+      }
+
+      let pagoJornalHoy = 0;
+      if (asistenciaEstado.roberto === 'presente') pagoJornalHoy += 40;
+
+      const totalGeneral = totalPagoAvance + pagoJornalHoy;
+
+      document.getElementById('total-latas').textContent = totalLatas;
+      document.getElementById('total-pago').textContent = `S/ ${totalPagoAvance.toFixed(2)}`;
+      document.getElementById('total-pagar-bar').textContent = `S/ ${totalGeneral.toFixed(2)}`;
+
+      const presentes = Object.values(asistenciaEstado).filter(v => v === 'presente').length;
+      const totalJornalMensual = Object.keys(asistenciaEstado).length;
+      document.getElementById('resumen-asistencia').textContent = `${presentes}/${totalJornalMensual}`;
+
+      const faltantes = [];
+      if (asistenciaEstado.roberto === 'falto') faltantes.push('ROBERTO (Jornal)');
+      if (asistenciaEstado.lucas === 'falto') faltantes.push('LUCAS (Mensual)');
+
+      const aviso = document.getElementById('aviso-faltas');
+      if (faltantes.length > 0) {
+        aviso.querySelector('span').innerHTML = `ℹ️ Hoy no asistió: <b>${faltantes.join(', ')}</b>`;
+      } else {
+        aviso.querySelector('span').innerHTML = `✅ Todos asistieron hoy`;
+      }
+
+      actualizarBotonesAsistencia();
+    }
+
+    function toggleAsistencia(id) {
+      asistenciaEstado[id] = asistenciaEstado[id] === 'presente' ? 'falto' : 'presente';
+      actualizarUI();
+    }
+
+    function actualizarBotonesAsistencia() {
+      ['roberto', 'lucas'].forEach(id => {
+        const presente = asistenciaEstado[id] === 'presente';
+        const btn = document.getElementById(`check-asist-${id}`);
+        const txt = document.getElementById(`texto-asist-${id}`);
+
+        if (btn && txt) {
+          if (presente) {
+            btn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition active:scale-95 bg-emerald-600 text-white';
+            txt.textContent = 'Asistió';
+          } else {
+            btn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition active:scale-95 bg-slate-100 text-slate-600 border border-slate-200';
+            txt.textContent = 'Faltó';
+          }
+        }
+      });
+    }
+
+    function ajustarLatas(key, delta) {
+      datos[key].latas += delta;
+      actualizarUI();
+    }
+
+    function sumarRapido(key, cant) {
+      datos[key].latas += cant;
+      actualizarUI();
+    }
+
+    function sumarOtra(key) {
+      const input = document.getElementById(`otra-${key}`);
+      const val = parseFloat(input.value);
+      if (!isNaN(val) && val > 0) {
+        datos[key].latas += val;
+        input.value = '';
+        actualizarUI();
+      }
+    }
+
+    const backdrop = document.getElementById('modal-backdrop');
+    const tituloModal = document.getElementById('modal-titulo');
+    const inputNombre = document.getElementById('input-nombre');
+    const inputTelefono = document.getElementById('input-telefono');
+    const inputModalidad = document.getElementById('input-modalidad');
+    const inputPrecio = document.getElementById('input-precio');
+
+    function abrirModalEditar(nombre, modalidad, precio, telefono) {
+      tituloModal.textContent = 'Editar trabajador';
+      inputNombre.value = nombre;
+      inputTelefono.value = telefono;
+      inputModalidad.value = modalidad;
+      inputPrecio.value = precio;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function abrirModalNuevo() {
+      tituloModal.textContent = 'Nuevo trabajador';
+      inputNombre.value = '';
+      inputTelefono.value = '';
+      inputModalidad.value = 'AVANCE';
+      inputPrecio.value = '';
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function cerrarModal() {
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function eliminarDirecto(nombre) {
+      if (confirm(`¿Eliminar a ${nombre}?`)) {
+        alert(`${nombre} eliminado (simulación)`);
+      }
+    }
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) cerrarModal();
+    });
+
+    function cambiarTab(tab) {
+      const tabs = ['registro', 'asistencia', 'personal', 'reportes', 'precios'];
+      tabs.forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+
+        const dBtn = document.getElementById('nav-desktop-' + t);
+        if (dBtn) {
+          dBtn.className = t === tab
+            ? "nav-btn-desktop bg-[#198754] text-white px-4 py-2 rounded-lg text-sm font-semibold transition"
+            : "nav-btn-desktop text-emerald-100 hover:bg-[#146c43] px-4 py-2 rounded-lg text-sm font-medium transition";
+        }
+
+        const mBtn = document.getElementById('nav-mob-' + t);
+        if (mBtn) {
+          mBtn.className = t === tab
+            ? "nav-btn-mob flex flex-col items-center py-2 text-emerald-700 font-bold"
+            : "nav-btn-mob flex flex-col items-center py-2 text-slate-400 font-medium";
+        }
+      });
+    }
+
+    actualizarUI();
+  </script>
+</body>
+</html>
